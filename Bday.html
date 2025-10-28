@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Swania 💙</title>
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root{
+      --bg1:#061029; --bg2:#071d3a; --card: rgba(255,255,255,0.03);
+      --accent: #7ccfff; --pink: #ff8fb1; --glass: rgba(255,255,255,0.04);
+      --text: #e9f7ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1000px 500px at 10% 5%, #0b2a4a55, transparent), linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+
+    .wrap{max-width:1100px;margin:30px auto;padding:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:14px;border:1px solid var(--card); box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    h1,h2{margin:0 0 8px}
+    p.lead{color:#bfe9ff88;margin:6px 0 12px}
+
+    /* Home */
+    .home-center{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    input[type="text"]{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 14px;border-radius:12px;color:var(--text);outline:none;font-size:16px;min-width:240px}
+    button.btn{background:linear-gradient(90deg,var(--accent),#9ad8ff);color:#021;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--text);cursor:pointer}
+
+    /* Scenes */
+    .scene{display:none;margin-top:18px}
+    .scene.active{display:block}
+
+    /* Doors */
+    .doors{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .door{flex:1;min-width:140px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+    .door h3{margin:0;font-size:16px}
+    .door p{color:#cfefff88;margin:6px 0 0;font-size:13px}
+
+    /* Gallery */
+    .gallery-wrap{margin-top:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+      align-items:start;
+      max-height:520px;
+      overflow:auto;
+      padding:8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    @media (max-width:900px){ .grid{grid-template-columns: repeat(2,1fr);} }
+    .mem-img{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit: contain;
+      object-position: center;
+      border-radius:10px;
+      display:block;
+      cursor:pointer;
+      border:3px solid transparent;
+      transition:transform .25s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .mem-img:hover{ transform:scale(1.03); }
+    .mem-img.active{ border-color: rgba(255,220,230,0.18); box-shadow: 0 10px 30px rgba(0,0,0,0.6); transform:scale(1.03); }
+
+    #memoryText{ margin-top:14px; font-size:16px; line-height:1.5; min-height:60px; padding:14px; border-radius:10px; background:rgba(255,255,255,0.03); color:var(--text) }
+
+    .controls{display:flex;gap:10px;align-items:center; margin-top:14px}
+    .controls .btn{background:linear-gradient(90deg,#7ccfff,#9ad8ff);}
+
+    /* Final overlay */
+    .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.85));z-index:60;padding:20px}
+    .overlay.active{display:flex}
+    .final-card{max-width:920px;width:100%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px; padding:18px; text-align:center; border:1px solid rgba(255,255,255,0.03)}
+    .final-img{width:100%; height:auto; border-radius:10px; max-height:70vh; object-fit:contain; background:#000}
+
+    .audio-controls{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+    .muted-note{font-size:13px;color:#cfefff88;margin-top:8px}
+
+    /* subtle star background */
+    .stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff11 1px, transparent 1px), radial-gradient(#ffffff10 1px, transparent 1px);background-size:400px 400px,140px 140px;background-position:0 0,50px 50px;mix-blend-mode:screen;opacity:0.5;z-index:0}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div id="scene-home" class="card scene active">
+      <h1>Hello, Welcome to an experiment to be done in your birthday </h1>
+      <p class="lead">Type your name below and begin.</p>
+      <div class="home-center">
+        <input id="nameInput" placeholder="Type name (eg. Swania / Swani)" />
+        <button id="submitName" class="btn">Submit</button>
+        <button id="skipToDoors" class="ghost">Skip</button>
+      </div>
+    </div>
+
+
+    <div id="scene-jp" class="card scene">
+      <h2 id="jpText">あなたは本当にバカだ</h2>
+      <p id="jpHint" style="margin-top:10px;color:#ffdce688;display:none;font-weight:700">Ithinte artham enthaan ariyo... you are pranked, ayye ayyeee 😆</p>
+    </div>
+
+    <div id="scene-doors" class="card scene">
+      <h2>Ee vazhee 😆 Name choyichappo nee belle Swanian okke adichin, aar paranj nee swania aaninn? You’re my Maandrikk💌</h2>
+      <div class="doors">
+        <div class="door" data-door="1"><h3>Door One</h3><p>Adhyam ingott poyikoli</p></div>
+        <div class="door" data-door="2"><h3>Door Two</h3><p>Enitt ingott pova</p></div>
+      </div>
+    </div>
+
+    <div id="scene-door1" class="card scene">
+      <h2>💌 From Maakri to my Maandrikk 💌</h2>
+      <p id="door1Msg" class="fade-in" style="margin-top:12px">
+        Hello my maandrikk ji inn ente pennin 24 vayas avaan. and nammal first kand muttumbo 19-20 vayas ille oru vazha arnnu,
+        appo orikalum areelarnnu life long koode indavaan ponne oraal aninn. But alhamdullilah padachone is the best story writer,
+        he made us one. And in shaa allah pettan enne onn nammale kalyanom nadathi tharum. Appo topicin thenni maari poyi.
+        Appo inn ante bday okke alle so oru cheriya surprise pole ingane oru site akaan vechu. ChatGPT annan aan helper 😂💙
+        Chekkan pakshe pora code okke full thettikaan. But enganello complete aaki. Alhamdullilah. Appo paranj vannath 24 vayas okke aayi 
+        nelle penn aayi, so door 2 lekk vitto. Appo once again Happiest Bday my love. Appo back adich
+        vitto vitto door 2 lekk. ✨
+      </p>
+      <div style="margin-top:12px;display:flex;gap:10px;justify-content:center">
+        <button class="ghost" id="backFromDoor1">Back</button>
+        <button class="btn" id="toDoor2From1">Door 2 lekk poyalo</button>
+      </div>
+    </div>
+
+    <div id="scene-door2" class="card scene">
+      <h2>💫Memories (24 aam vayasil 48 memories) 💫</h2>
+      <p class="lead">Click any memory — its short story will appear below. Scroll through to see all.</p>
+
+      <div class="gallery-wrap">
+        <div id="grid" class="grid" role="list" aria-label="memories grid">
+          <!-- images inserted here -->
+        </div>
+      </div>
+
+      <div id="memoryText" class="card" aria-live="polite">Click a memory to read its story.</div>
+
+      <div class="controls">
+        <button id="backFromDoor2" class="ghost">Back</button>
+        <div style="flex:1"></div>
+        <button id="continueToFinal" class="btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final overlay -->
+  <div id="finalOverlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="final-card">
+      <img id="finalImageEl" class="final-img" src="" alt="Final Image">
+      <h2 style="margin-top:12px">Happiest Bday my kunji, My love, My everything. Love you so much. 💙🥹💫</h2>
+      <p style="margin-top:8px">You made my life bright — click below for a small surprise 🎁</p>
+
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px">
+        <a id="giftLink" class="btn" href="#" target="_blank" rel="noopener">Click for small surprise 🎁</a>
+        <button id="closeFinal" class="ghost">Close</button>
+      </div>
+
+      <div class="audio-controls">
+        <button id="audioPlay" class="btn">Play Music</button>
+        <button id="audioPause" class="ghost">Pause</button>
+        <div class="muted-note">Music is optional — you can play / pause anytime.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- audio element (muted initially to avoid autoplay blocks) -->
+  <audio id="bgAudio" loop preload="none">
+    <!-- Replace with a hosted mp3 link if you'd like. Keep as placeholder. -->
+    <source src="https://files.catbox.moe/wdwrdc.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+/*
+  IMPORTANT:
+  - Replace each 'REPLACE_WITH_DIRECT_URL_MEMORY_X' with the direct image URL for Memory X.
+    Use Google Drive direct pattern: https://drive.google.com/thumbnail?id=FILE_ID
+    (extract FILE_ID from the share link of each individual file).
+  - Replace 'REPLACE_WITH_DIRECT_URL_FINAL_IMAGE' with the direct URL for Final Image.jpg
+  - Replace the audio source above if you want background music.
+  - The code already uses lazy-loading (images are loaded when they scroll into view).
+*/
+
+const memories = [
+  { img: 'https://drive.google.com/thumbnail?id=1Jlrid8Ef_DAgDoBnsZMiun5V5_NZSBe1&sz=w800', text: `Ee chotta ippo valar oru velle penn aayi, kalam ponne pokke. I really love this cute photo🙈` },
+  { img: 'https://drive.google.com/thumbnail?id=1aXRtar-BhNUe6hdg81Uk5DapzLMNdumv', text: `Photonte speciality enthaan parayandallo nammal onnich edthe first pic🙈 . Ann nee ithile korach thelakkam kalayanamn paranjarnnu but ann enikk pateela but ippo ai okke illond easy ayitt aaki🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1NlXlAzd1aInPzk8okx4CM8kaWN-4TmKM', text: `Appo story line pole pova ee pennaal oru sambhavam aan. Cherupathile velle pakvathayum vttle ottak eneech fd okke aakki school povinne scene ithatha🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1rktSezGHCiGGtr0cMkE2V9MXs4Be4mrJ', text: `Ol ikkaka pinju vishayam team aan ivar. 🤭 (Mummyjinte koode ille pic kore thappi kiteela🥹)` },
+  { img: 'https://drive.google.com/thumbnail?id=1Eu7DuTyb7Hl3WXSfwyL524GND1ECzJaJ', text: `Aal pand velle quotes okke ezthinne aal arnnu. Quotes korach comedy aanelum aa prayathile nalle oru vasana ille aal aan. Korach okke inganthe sed sanam aanelum she wrote everything from her heart. And i really that.` },
+  { img: 'https://drive.google.com/thumbnail?id=16QVvwgy4h5vSQOyz9HzvTkdF77-q3_o3', text: `Annathe kalath iyaale main team aarnnu ole sana. Ippom aal nalle company okke aan but sana thatha ippo kutti okke aayi ee kaninne pazhe vazha onnum alla🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1Sm_wOp2-NU0I8khCTK_PsiSBuoLx12ox', text: `Pic kanda ariya anne kalipathi aan🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1G6EXt-hH6qcRhzvnfr74rrFbmJHvA39n', text: `School team ivar oru set arnnu (Ellarum koode ille pic thappi kandilla🥹) But abdu, fathi, jesla, etc...angane angane oru team. Sheriyaan ellarum ippo velle company onnum illa. But those memories should always stay.` },
+  { img: 'https://drive.google.com/thumbnail?id=19zXfpBo569WeslS9Ix7O4shXxaMgg7Jz', text: `Angane nammade heroine sirsyedil ethivaan. Appo avde ee oru thane parijaya pett, pinne ellarum parayum pole nadanath charithram🚶‍♂️😁 (Nammale forst selfie)` },
+  { img: 'https://drive.google.com/thumbnail?id=1hRyzHD0M8-_ez8C3sgH4iQ4tSb1JfyQv', text: `But sir syedin parayumbo enne mathram paranja porallo. Itharnnu ole team. (First time visited my home, njn oru pani okke pidich kedakarnnu appo kanaan vanne aan vazhakal)` },
+  { img: 'https://drive.google.com/thumbnail?id=1zXdxLmdrtDGAJXvS2vdoaJXSL6xRSg2p', text: `Ippo nee vijarikum enthinaan ee picin. Ee pic aan nee ninte thaayyitt swantham ayache first pic. Like nee korach pic okke munne ayachitindelum nee ninte oru pic edth ath enikk ayachel first pic. Patti posing aan🤭🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=104W29SYLp3icrtjXoX_Ch7psgLqtgKCr', text: `Ith include cheyyand patoola. Aal ingane pokumbo one day in pettan ith ayach tharinn. Appo alle manasilayi cheriya pulli alla oru talented mandela artist aan. Ith onn podi thatti edkanamtto ee mandela works. I really loved it🙈❤️.` },
+  { img: 'https://drive.google.com/thumbnail?id=1TFO2gZSfuBzhzTk7EHOtaYSn2pK48wP4', text: `Saree picil penneine kanaan odukathe monj aan🙈😘. Oru onam vibe pic. (Nammale 13 enna numberin pattiya pic😁❤️)` },
+  { img: 'https://drive.google.com/thumbnail?id=1HfssZ3mcgUwbKzWMpbACxXDC4wQi_dNj', text: `Video callil oro kopprayam kanikal aan pande pillere hobby🤣` },
+  { img: 'https://drive.google.com/thumbnail?id=1TGtjIvX39HJfXs5-7eRMaFw3-9k7RMUd', text: `Ith prethekich reason onnum illa nalle monj ille kanaan athond add akeetha. Ithe pole vere oru pic koodi inddarnnu ninte oru variety chiri but ath thapeet kiteela🥹` },
+  { img: 'https://drive.google.com/thumbnail?id=10ggtuxNsD7jkt0F4lnHU1R2cu8sZopZb', text: `Ashilnem prasune okke pattikan edthe pic 🤭 nammal committed allelum committed aanin kanich ore prank akaan🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=195NqSgL4ms5_3n6xBP6phufHhp0zsckW', text: `Ee chotta ippo 1 il okke aayi parayumbo time flies alle. (Nb : ee pic alla nj udeshiche oru chirikinne aan nee ingane edthitt edeyaan oru ideam illa🥹)` },
+  { img: 'https://drive.google.com/thumbnail?id=1YRZTuoPauEvtZHGZsuTm4YgLVDr0sBso', text: `Oru duck baniyan show🤭 veedinte melenn ille photos oru rasarnnu ippo kore aayi angane okke. Missing aanitto🥹` },
+  { img: 'https://drive.google.com/thumbnail?id=1eQQ8whd0oqcjfy9W0XmW4mwykde4PaKf', text: `Nammale first official trip. Cheriya avde ividem poyenkil ee oru trip. Was the real trip. And ith ponnen munne enthokkeyo alamb okke arnnu. But in the end ath poyath fully worth it arnnu.` },
+  { img: 'https://drive.google.com/thumbnail?id=1w4IQf1rMNC5PtbdzwmdQJLOgXDrSZphc', text: `First time manj kandth. Alloh kayinilla paranjaalum ente girl full determinationil keri ath full kandu. And ippo manj parayumbo madi okke anelum ann kande aa memory i know you can never forget🙈🥰` },
+  { img: 'https://drive.google.com/thumbnail?id=14x8UbaQ054bZDNMsL-GM6s-k-OjXHg_f', text: `Nammade college day. Entho ee day nammal randalum nalle peak look arnnu. Ijj allelum eppom nalle look aan but enikk ente look clgin ishtaye rare momentsil onn🤭 so oru swarthathel kuthi kettiye aan😁😁. But entho ee pic wed okke kayinj nikkum pole ind ma shaa allah.` },
+  { img: 'https://drive.google.com/thumbnail?id=1lRZYFknI0g5RpZX-rSaKfH12PGGaj1u1', text: `Aligarh exam ezthaan ille varav. Ithil aare mention akeelelum ur mummyji. Alloh pavam general keri vanille koode. And oru nalle friendinem kitti. And finnaly nammak aligarhilum kitti🤭🤭 so totally worth it.❤️` },
+  { img: 'https://drive.google.com/thumbnail?id=1dLBbKSVPhYDo5ihWC9FuT6Vxa5uZbXCg', text: `Aligarh ponnen munne ille vttlekk varalum ellarodum ille yathra parayalum. Entho neeyum koodi illond bhayankara happy arnnu aligarh povaan😌 and ninkum same aanin ariya😁🚶‍♂️` },
+  { img: 'https://drive.google.com/thumbnail?id=1IjgUnCnXylhh9u955pSsBUSI9bszQzCA', text: `Aligarh vala sawaniya🤭 spelling thettiye alla. Sirumaare aa vili orth itteya🤭 Banum swanim ath oru vallathe combo aan` },
+  { img: 'https://drive.google.com/thumbnail?id=1BI826XhWKCU4-3rrqiSp9H9rSyMWfee3', text: `Aligarh parayumbo ee padakuthira illand enthonn aligarh. Ninte swantham padakuthira🥹. Kore nammale thangiye aan pavam. Manushyane miss cheyyinne manasilakaam but ee sanathine miss avindo🥹` },
+  { img: 'https://drive.google.com/thumbnail?id=1JHwsEdlcQ7eC73Uguytbcv0c-YbQ8c9X', text: `Cycle topic parayumbo ith parayaandirikaan patto. The OG team. Team thunder riders🔥 uff per idalum sambhavam okke kayinj pinne 2nd yr avandi vannu onn porath ernagaan. But I know aa oru ride was really special to you🙈` },
+  { img: 'https://drive.google.com/thumbnail?id=1--FoignGqJf3StUWHwPqMn45pBdsP8je', text: `Oru delhi yathra. Shibune kondakaan paranj delhi poyi avde karangi. Ath vazhi camera mane kond picum edpich🤭 nammal scene thanne.` },
+  { img: 'https://drive.google.com/thumbnail?id=1r66PeOwnp8Qg9KyRgn3bAsH4dxWvF-ST', text: `Theology illand enth Aligarh stories alle. Department and ban kazhhinja nammal ettom koodthal time spend cheytha place. Lasinte koode ille picum ee samayath orkunnu🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1ztCWq6uHAKVbmGC-sebq0rWHS_PMjWEe', text: `Nammale aligarhin onnich ille oru variety trip🤭 Alloh povumbo kolavum vech poyitt vibe aayi maari. Ijjum ijjinte shibum pic full chill aan. But randintem pedim karachilum njn orkunnu🤭 aa yathrele jeep rideum marakaan aavo🤭 (Bday date aayi🤭)` },
+  { img: 'https://drive.google.com/thumbnail?id=1XzXOBUNRTZTICWTE_lUaQN6Lwg1j3a17', text: `Ee pic korach emotional sanam aan. Ummante bapantem ajunte koode nee. Ithil mind oke allelum aa yathra fully enthello arnnelum ee oru picum yathrem ennum orma indavumn orappan. So ath add aaki athre illu🚶‍♂️` },
+  { img: 'https://drive.google.com/thumbnail?id=17uaXF8umnq1RoPD4sdsfmK0kLYkQgu8X', text: `Ithathem aniyathim selfie. Valkathe oru combo aan ith. Aligarh full ole miss avinn neeyum. Ithatha vaayon olum. Vttle ethiya randum keerem paambum🤭 bhalathe rand sisters enneppa🙈 but ningale bond is really special.Ma shaa allah.` },
+  { img: 'https://drive.google.com/thumbnail?id=1hnru8ZKmSRDHKf0IskGy8eXsFJUdjKuE', text: `Frier story poya pinne pennin onnum venda. Aligarh fd ishtallathe olk frier story poya mathi. Aa happiness kananum ind🤭🤭 and variety thattam kuthalum.nalle indado ingane oronn try okke aak eppom.same akaand bldy fool.` },
+  { img: 'https://drive.google.com/thumbnail?id=1MiSuN0gRCVzgVZeR725_txQJztTlPYLZ', text: `Baninte munnile aa vazhi. Aadin ethra oicindinn kanakilla so aa placein oru smarankaayi oru pic aadeekene illu. And parayunnod onnum thonaarth ijj bhayankara looka🙈🙈❤️` },
+  { img: 'https://drive.google.com/thumbnail?id=1fdD4bEiKf1y287QayzKMlaD1NbY2L_5a', text: `Oru ISS exam abhaaratha🤭 Karanganan poye aan exam onnum allarnnu udesham but last nadanatho🤣 bhakki njn parayandallo.` },
+  { img: 'https://drive.google.com/thumbnail?id=1x2Wz5EJ20_5LcCdePNKgkLJ2gdOwzrPY', text: `Oru shimla trip. Entho nalle experience kittiye oru trip. Manjil poyi karanje okke njn orkunnu. And oodi nadann veenathum. But ee pic entho vallathe ishtam aan. After wed nammale dp okke ida in shaa allah🙈😌` },
+  { img: 'https://drive.google.com/thumbnail?id=1Z7jm1TTGESosZnfdyeOVimzU287kVsQS', text: `Coat itta Patti show🤭. Oru coat itt paranj ann kaliche shw innum orkunnu 🤭🤭 (36 aam number aan😁😁)` },
+  { img: 'https://drive.google.com/thumbnail?id=1xmxwAyS5nSa0eg8huQHTM34Vxoe6_SOU', text: `Vere enthokke miss ayalum ee project dayum annathe look. Ente sire🙈 penninte monj koodi koodi vannu. And nalle kidilan aayyitt ariyathe alkaare munnil present okke cheythu penn vishayam aan.1st imageile aa introvert kuttikk abhimanikaavunna oru day aan ath.` },
+  { img: 'https://drive.google.com/thumbnail?id=1AiYCXuIbXDB4KUe6TAJT7RUCetZngB2T', text: `Project parayumbo project team parayal nirbhandham alle.🤭 Sambhavam vanim kyathine okke kore theri paranjekilum aa team oru nalle orma aaninn illatb orappa.❤️` },
+  { img: 'https://drive.google.com/thumbnail?id=10N5j4mo6HQDTukHadQh9kb5ZvYj06qom', text: `Departmentinte munnin edtha 1000 picikalil onn. Avdinn edtha pic full nokkanel oru drive onnum thekayoola.🤭` },
+  { img: 'https://drive.google.com/thumbnail?id=1J1r6m_WlWL0kn74isvZhSWAHp5sfLhnV', text: `Oru jibhi yathra🤣. Poyath engott ethiyath engott. Sambhavichath enth. Oru bhallathe yathra arnnu. Jhule bhaiyum family angane ellam kondum oru vibe yathra. Orikkakoodi ponam in shaa allah. Poyappo ijin tension arnnelum ippo ith orikalum marakaan avoolann ariya.` },
+  { img: 'https://drive.google.com/thumbnail?id=1T3PM46h9p0LXF4aq3lq6lee3K2Uaz7JY', text: `Most aniticipated trip🍃. Oru kashmir yathra. Enthokkeyo sangadangal inddarnnrlum kashmir is truely heaven. And ee pic entho enikk nalle ishtaan😁😁` },
+  { img: 'https://drive.google.com/thumbnail?id=1jkXqSPlHmXmuXJoqQVvWvpHg__s-t5l2', text: `Ithenthina ente pic itten chinthikonn areela. Ith ante memory tour aanelum aa memoryl ith oru important turning point anin vijarikinn. Becuase enikk job ayillarnnel nammak ippo ee tension onnum alla indavande. And athinte first step walkaroo arnnu. Thanks to hadi.🤍 Ee job kittum munne shabinte case okke vannappo nink nalle sangadam ayath njn orkunn nammak ingane safe ayillalonn orth so finally this job was a really a turning point in both of our life. Alhamdulillah.` },
+  { img: 'https://drive.google.com/thumbnail?id=1JT4DWB_mcu8I5tTw1V_UMfFAlK7nbHZV', text: `Oru family ernakulam yathra. Varathel nalle sangadam ind. But still vttle ellarem kooti ijj ernakulam akarangi athum swantham paisa edth. And ath oarayumbo aa phone vangiyath orkunnu. But ayinte videoye kiteelu pic kiteela atha include akathe. Swantham paisa kond ingane ummenem pinjane karaka. Oru phone vanga. Shoo my girl is so grown up. Me and your past self athayath aa forst 2 picil okke ille aa chotta penn will also be so proud of you😘❤️` },
+  { img: 'https://drive.google.com/thumbnail?id=1LhpBIyKDXbMTJyqnrxrnMRGVR0AldoOi', text: `ijjum ante teamum. Ariya ippo pazhe pole oru bond okke kittinillan but still ivar, aashi, mithu etc.. ellarum ante nalle friends aayirikum. In shaa allah life long.` },
+  { img: 'https://drive.google.com/thumbnail?id=1Ma-HfKt3HVksf0zydIu2f5yAQ0ZqCAxK', text: `Teacher enne ambooo🙈 ariyaa thirinj nokkumbo athra adipoli memory onnum alla. Ippom athinte tensionum indinn. But still aa oru salam nalle oru Memory aayirikum. In shaa allah. And ijjin oru perfect teacher look inditto vishyam. And aa teaching related ella preshnom peetan theerum . Ennum dua cheyinind.🤲 (45 aam number aan😁😁)` },
+  { img: 'https://drive.google.com/thumbnail?id=1dtX4LBbHt4iBmAyrGEeswK1wdkvMvvld', text: `Njunjimante wedding. Weddinginte ann illelum ee pic aan rasam. And nammale oru velle agraham pole oru nalle mothiram okke vaangi koduth. Alhamdulillah and vijariche pole enjoy cheyyan pateelelum i know njunjis wedding will be always special.` },
+  { img: 'https://drive.google.com/thumbnail?id=1vM-PcD-U5Nnkzc40CUp4Fx4PmFEDhT-W', text: `Jobin okke keri kayinj ille oru date🤭 official ayitt date paranj enthokkeyo kanich kootiye oru day.` },
+  { img: 'https://drive.google.com/thumbnail?id=1rfG4mOu5a-5tiRy4LlB7fdR4MWcbQ9bQ', text: `Nammale last onnich beach okke poya day nalle rush arnnelum nalle oru day arnnu.  And inn ente pennin 24 vayas avaan. Athonda aan 48 memories itte. 24*2. Adhyam 24 aan plan aakiye but 24 enganem theeroolado. Oru 100 akaan ille sanam ind. But vere issue entha vecha 100 pic okke load aakiya nink crct ith load avoola websiteil🚶‍♂️🚶‍♂️` }
+];
+
+// --- Config placeholders
+const FINAL_IMAGE_URL = 'https://files.catbox.moe/gp5a16.jpg';
+const GIFT_LINK_PLACEHOLDER = ''; // replace later with amazon gift link
+const BG_MUSIC_PLACEHOLDER = 'https://files.catbox.moe/wdwrdc.mp3';
+
+
+// ---------- UI references ----------
+const sceneHome = document.getElementById('scene-home');
+const sceneJP = document.getElementById('scene-jp');
+const sceneDoors = document.getElementById('scene-doors');
+const sceneDoor1 = document.getElementById('scene-door1');
+const sceneDoor2 = document.getElementById('scene-door2');
+
+const submitName = document.getElementById('submitName');
+const skipToDoors = document.getElementById('skipToDoors');
+const jpHint = document.getElementById('jpHint');
+
+const grid = document.getElementById('grid');
+const memoryText = document.getElementById('memoryText');
+const continueToFinal = document.getElementById('continueToFinal');
+const finalOverlay = document.getElementById('finalOverlay');
+const finalImageEl = document.getElementById('finalImageEl');
+const giftLink = document.getElementById('giftLink');
+const closeFinal = document.getElementById('closeFinal');
+
+const bgAudio = document.getElementById('bgAudio');
+const audioPlay = document.getElementById('audioPlay');
+const audioPause = document.getElementById('audioPause');
+
+// set audio placeholder source if provided (keeps element in DOM)
+if (BG_MUSIC_PLACEHOLDER && BG_MUSIC_PLACEHOLDER !== 'REPLACE_WITH_BACKGROUND_MUSIC_URL.mp3'){
+  bgAudio.src = BG_MUSIC_PLACEHOLDER;
+}
+
+// ---------- navigation handlers ----------
+submitName.addEventListener('click', ()=>{
+  sceneHome.classList.remove('active');
+  sceneJP.classList.add('active');
+  // show translation after 2.5s
+  setTimeout(()=> jpHint.style.display='block', 2500);
+  // go to doors after ~5s
+  setTimeout(()=> {
+    sceneJP.classList.remove('active');
+    sceneDoors.classList.add('active');
+  }, 5000);
+});
+
+// skip
+skipToDoors.addEventListener('click', ()=>{
+  sceneHome.classList.remove('active');
+  sceneDoors.classList.add('active');
+});
+
+// door click handlers
+document.querySelectorAll('.door').forEach(d=>{
+  d.addEventListener('click', ()=>{
+    const which = d.getAttribute('data-door');
+    sceneDoors.classList.remove('active');
+    if(which === '1'){
+      sceneDoor1.classList.add('active');
+    } else {
+      sceneDoor2.classList.add('active');
+      // populate if not already
+      if(!grid.dataset.populated) populateGrid();
+    }
+  });
+});
+
+document.getElementById('backFromDoor1').addEventListener('click', ()=>{
+  sceneDoor1.classList.remove('active');
+  sceneDoors.classList.add('active');
+});
+document.getElementById('toDoor2From1').addEventListener('click', ()=>{
+  sceneDoor1.classList.remove('active');
+  sceneDoor2.classList.add('active');
+  if(!grid.dataset.populated) populateGrid();
+});
+document.getElementById('backFromDoor2').addEventListener('click', ()=>{
+  sceneDoor2.classList.remove('active');
+  sceneDoors.classList.add('active');
+});
+
+// ---------- populate grid (lazy load) ----------
+function populateGrid(){
+  grid.innerHTML = '';
+  memories.forEach((m, idx)=>{
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('role','listitem');
+    const img = document.createElement('img');
+    img.className = 'mem-img';
+    img.dataset.index = idx;
+    img.dataset.src = m.img; // lazy source
+    img.alt = `Memory ${idx+1}`;
+    img.loading = 'lazy';
+    img.addEventListener('click', ()=> handleClick(idx, img));
+    wrapper.appendChild(img);
+    grid.appendChild(wrapper);
+  });
+  grid.dataset.populated = 'true';
+
+  // add a small spacer and Continue button at the end (so user scrolls)
+  const spacer = document.createElement('div');
+  spacer.style.gridColumn = '1 / -1';
+  spacer.style.padding = '12px';
+  spacer.innerHTML = `<div style="display:flex;justify-content:center;gap:10px;align-items:center">
+      <button id="bottomBack" class="ghost">Back</button>
+      <button id="bottomContinue" class="btn">Continue</button>
+    </div>`;
+  grid.appendChild(spacer);
+
+  document.getElementById('bottomBack').addEventListener('click', ()=>{
+    document.getElementById('backFromDoor2').click();
+  });
+  document.getElementById('bottomContinue').addEventListener('click', ()=>{
+    continueToFinal.click();
+  });
+
+  // set up IntersectionObserver to lazy-load images
+  const imgs = grid.querySelectorAll('img.mem-img');
+  const io = new IntersectionObserver((entries, observer)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        if(el.dataset.src){
+          el.src = el.dataset.src;
+          // optional: small fade in
+          el.style.opacity = '0';
+          el.onload = ()=> { el.style.transition = 'opacity .45s ease'; el.style.opacity = '1'; };
+          delete el.dataset.src; // mark loaded
+        }
+        observer.unobserve(el);
+      }
+    });
+  }, {root: grid, rootMargin: '100px', threshold: 0.01});
+
+  imgs.forEach(i=> io.observe(i));
+}
+
+// ---------- click behavior ----------
+let activeIndex = null;
+function handleClick(index, imgEl){
+  // highlight
+  document.querySelectorAll('.mem-img.active').forEach(n=>n.classList.remove('active'));
+  imgEl.classList.add('active');
+
+  // show text
+  memoryText.innerHTML = `<strong>Memory ${index+1}</strong><br>${memories[index].text}`;
+
+  // set active index
+  activeIndex = index;
+}
+
+// ---------- Continue -> Final overlay ----------
+continueToFinal.addEventListener('click', ()=>{
+  // show final overlay (full-screen)
+  finalImageEl.src = FINAL_IMAGE_URL; // replace in code
+  giftLink.href = GIFT_LINK_PLACEHOLDER;
+  finalOverlay.classList.add('active');
+  finalOverlay.setAttribute('aria-hidden','false');
+});
+
+// overlay close
+closeFinal.addEventListener('click', ()=>{
+  finalOverlay.classList.remove('active');
+  finalOverlay.setAttribute('aria-hidden','true');
+  // stop audio if playing
+  try{ bgAudio.pause(); }catch(e){}
+});
+
+// Audio controls
+audioPlay.addEventListener('click', ()=>{
+  // if the audio src is still placeholder, do nothing but show gentle notice
+  if(!bgAudio.src || bgAudio.src.includes('REPLACE_WITH_BACKGROUND_MUSIC_URL')){
+    alert('No background music URL set. Replace BG_MUSIC_PLACEHOLDER in the HTML with your mp3 link.');
+    return;
+  }
+  bgAudio.muted = false;
+  bgAudio.play().catch(()=>{ /* autoplay blocked; user clicked so allowed */ });
+});
+audioPause.addEventListener('click', ()=>{ bgAudio.pause(); });
+
+// accessibility: keyboard close overlay on Escape
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' && finalOverlay.classList.contains('active')) closeFinal.click();
+});
+
+// helpful: if user clicks an image before it was lazy-loaded, ensure src gets set (click triggers load)
+grid.addEventListener('click', (ev)=>{
+  const t = ev.target;
+  if(t && t.matches && t.matches('img.mem-img') && t.dataset && t.dataset.src){
+    t.src = t.dataset.src;
+    delete t.dataset.src;
+  }
+});
+
+// initial hint: if user drops a drive folder link and wants auto-conversion (NOTE: must replace manually)
+// We cannot automatically derive file IDs from a folder link here — replace each 'REPLACE_WITH_DIRECT...'
+// Example: Google Drive share link: https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+// Direct view: https://drive.google.com/thumbnail?id=FILE_ID
+
+// END script
+  </script>
+</body>
+</html>
